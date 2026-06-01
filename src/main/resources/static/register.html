@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - AI Interviewer</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="register">
+<div class="container">
+    <h1>Create Account</h1>
+    <p class="muted">Register to start AI-powered mock interviews.</p>
+    <form id="registerForm">
+        <div>
+            <label>Email</label>
+            <input type="email" name="email" required placeholder="you@example.com">
+        </div>
+        <div>
+            <label>Password</label>
+            <input type="password" name="password" minlength="6" required placeholder="Minimum 6 characters">
+        </div>
+        <button type="submit">Register</button>
+    </form>
+    <p id="status" class="muted"></p>
+    <p class="muted">Already have an account? <a href="/login.html">Login</a></p>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

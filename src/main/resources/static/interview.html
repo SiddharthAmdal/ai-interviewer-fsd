@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview - AI Interviewer</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="interview">
+<div class="page-shell">
+    <div class="container app-shell app-shell-wide">
+        <div class="top-nav">
+            <div>
+                <h1>AI Interview Preparation Bot</h1>
+                <p class="muted">Resume-aware analysis, adaptive questions, and full interview debriefs.</p>
+            </div>
+            <div class="row top-nav-actions">
+                <button id="dashboardBtn" class="button-secondary" type="button">Dashboard</button>
+                <button id="dbViewerBtn" type="button" class="button-secondary" onclick="window.location.href='/db-viewer.html'">Database Viewer</button>
+                <button id="logoutBtn" type="button" class="button-secondary">Logout</button>
+            </div>
+        </div>
+
+        <div class="step-strip">
+            <span class="step-chip">1. Resume + Optional JD</span>
+            <span class="step-chip">2. AI Profile Analysis</span>
+            <span class="step-chip">3. RAG + Custom Questions</span>
+            <span class="step-chip">4. Answer + Debrief</span>
+        </div>
+
+        <div class="interview-layout">
+            <section class="panel">
+                <h2>Workflow</h2>
+                <div class="field-group">
+                    <label for="roleMode">Interview Setup</label>
+                    <select id="roleMode">
+                        <option value="Select Role">Select Role</option>
+                        <option value="Infer From Job Description">Infer From Job Description</option>
+                    </select>
+                </div>
+
+                <div class="grid-two">
+                    <div class="field-group">
+                        <label for="manualRole">Target Role</label>
+                        <select id="manualRole">
+                            <option>Backend</option>
+                            <option>AI Engineer</option>
+                            <option>Data Scientist</option>
+                            <option>Fullstack</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="targetLevel">Target Level</label>
+                        <select id="targetLevel">
+                            <option>Intern</option>
+                            <option>Junior</option>
+                            <option selected>Mid</option>
+                            <option>Senior</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid-two">
+                    <div class="field-group">
+                        <label for="questionCount">Number of Questions</label>
+                        <input id="questionCount" type="number" min="3" max="12" value="6">
+                    </div>
+                    <div class="field-group">
+                        <label for="resumeFile">Resume (PDF/TXT)</label>
+                        <input id="resumeFile" type="file" accept=".pdf,.txt">
+                    </div>
+                </div>
+
+                <div id="jdSection" class="stack hidden">
+                    <div class="field-group">
+                        <label for="jobDescriptionFile">Job Description (PDF/TXT)</label>
+                        <input id="jobDescriptionFile" type="file" accept=".pdf,.txt">
+                    </div>
+                    <div class="field-group">
+                        <label for="jobDescriptionText">Or paste Job Description text</label>
+                        <textarea id="jobDescriptionText" placeholder="Paste the JD here if you are not uploading a file."></textarea>
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button id="analyzeBtn" type="button">Analyze Role + Skills</button>
+                    <button id="startInterviewBtn" type="button" class="button-secondary">Start Interview</button>
+                </div>
+
+                <div id="analysisStatus" class="status-box muted">Upload your resume to begin.</div>
+
+                <div id="profileSummary" class="panel muted-block hidden">
+                    <h3>Profile Summary</h3>
+                    <p><strong>Role:</strong> <span id="profileRole">-</span></p>
+                    <p><strong>JD Focus:</strong> <span id="profileFocus">-</span></p>
+                    <div>
+                        <strong>Detected Skills</strong>
+                        <div id="profileSkills" class="chip-wrap"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Interview Panel</h2>
+                    <div class="grid-two compact-grid">
+                        <div class="field-group">
+                            <label for="interviewerTone">Interviewer Tone</label>
+                            <select id="interviewerTone">
+                                <option>Easy</option>
+                                <option selected>Medium</option>
+                                <option>Strict</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label for="interviewerPersona">Interviewer Persona</label>
+                            <select id="interviewerPersona">
+                                <option>Friendly Mentor</option>
+                                <option>FAANG Bar Raiser</option>
+                                <option>Startup CTO</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="interviewStatus" class="status-box muted">Complete the workflow on the left to begin interview mode.</div>
+
+                <div id="interviewWorkspace" class="stack hidden">
+                    <div class="question-card">
+                        <div class="question-meta-row">
+                            <span id="questionCounter" class="badge">Question 1</span>
+                            <span id="questionSource" class="badge badge-soft">RAG</span>
+                        </div>
+                        <h3 id="questionText">Question text</h3>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="answerInput">Your Answer</label>
+                        <textarea id="answerInput" placeholder="Explain your approach clearly with technical depth, an example, and trade-offs."></textarea>
+                    </div>
+
+                    <div id="liveCoach" class="hint-list muted"></div>
+
+                    <div class="button-row">
+                        <button id="submitAnswerBtn" type="button">Submit Answer</button>
+                        <button id="prevQuestionBtn" type="button" class="button-secondary">Previous</button>
+                        <button id="nextQuestionBtn" type="button" class="button-secondary">Next</button>
+                        <button id="stopInterviewBtn" type="button" class="button-secondary">Stop Interview</button>
+                    </div>
+
+                    <div id="evaluationPanel" class="panel muted-block hidden"></div>
+                    <div id="summaryPanel" class="panel muted-block hidden"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

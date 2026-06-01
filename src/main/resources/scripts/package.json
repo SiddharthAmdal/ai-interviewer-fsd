@@ -1,0 +1,9 @@
+{
+  "name": "puter-bridge",
+  "version": "1.0.0",
+  "description": "Bridge for Puter AI",
+  "main": "puter_bridge.js",
+  "dependencies": {
+    "@heyputer/puter.js": "latest"
+  }
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Interviewer</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="dashboard">
+<div class="page-shell">
+    <div class="container app-shell">
+        <div class="top-nav">
+            <div>
+                <h1>Dashboard</h1>
+                <p class="muted">Review past sessions, download debrief reports, or continue practicing.</p>
+            </div>
+            <div class="row top-nav-actions">
+                <button id="newInterviewBtn" type="button">Start Interview</button>
+                <button id="dbViewerBtn" type="button" class="button-secondary" onclick="window.location.href='/db-viewer.html'">Database Viewer</button>
+                <button id="logoutBtn" type="button" class="button-secondary">Logout</button>
+            </div>
+        </div>
+
+        <p id="status" class="muted"></p>
+        <div id="sessions" class="session-list"></div>
+    </div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

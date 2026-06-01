@@ -1,0 +1,11 @@
+.DS_Store
+.tools/
+target/
+data/
+*.log
+
+src/main/resources/scripts/node_modules/
+target/classes/scripts/node_modules/
+
+.idea/
+.vscode/

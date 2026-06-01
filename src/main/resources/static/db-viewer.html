@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Viewer - AI Interviewer</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="db-viewer">
+<div class="page-shell">
+    <div class="container app-shell app-shell-wide">
+        <div class="top-nav">
+            <div>
+                <h1>MySQL Database Viewer</h1>
+                <p class="muted">Explore real-time schemas, records, and table metrics natively in the browser.</p>
+            </div>
+            <div class="row top-nav-actions">
+                <button id="dashboardBtn" class="button-secondary" type="button">Dashboard</button>
+                <button id="logoutBtn" type="button">Logout</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="db-tabs" id="dbTabs">
+                <!-- Tabs dynamically loaded -->
+            </div>
+            
+            <div id="dbStatus" class="status-box muted">Connecting to database metadata...</div>
+
+            <div class="table-responsive">
+                <table class="db-table" id="dbTable">
+                    <thead>
+                        <tr id="dbTableHeader">
+                            <!-- Headers dynamically loaded -->
+                        </tr>
+                    </thead>
+                    <tbody id="dbTableBody">
+                        <!-- Rows dynamically loaded -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Expanded View Modal -->
+<div id="cellModal" class="db-overlay hidden">
+    <div class="db-modal">
+        <h3 id="modalTitle">Field Detail</h3>
+        <div class="db-code-block" id="modalContent"></div>
+        <div class="button-row" style="margin-top: 15px;">
+            <button id="closeModalBtn" type="button">Close</button>
+        </div>
+    </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
